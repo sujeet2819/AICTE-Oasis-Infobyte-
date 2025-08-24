@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-Do App</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #4facfe, #00f2fe);
+      margin: 0;
+      padding: 20px;
+      color: #333;
+    }
+    h1 {
+      text-align: center;
+      color: white;
+      margin-bottom: 20px;
+    }
+    .task-input {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+    .task-input input {
+      padding: 12px;
+      width: 280px;
+      border: none;
+      border-radius: 8px 0 0 8px;
+      outline: none;
+      font-size: 16px;
+    }
+    .task-input button {
+      padding: 12px 20px;
+      border: none;
+      background: #ff6a00;
+      color: white;
+      cursor: pointer;
+      border-radius: 0 8px 8px 0;
+      font-size: 16px;
+      transition: background 0.3s ease;
+    }
+    .task-input button:hover {
+      background: #e65c00;
+    }
+    .task-list {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      margin-bottom: 30px;
+      animation: fadeIn 0.5s ease;
+    }
+    h2 {
+      border-left: 5px solid #007bff;
+      padding-left: 10px;
+      color: #007bff;
+    }
+    #completedTitle {
+      border-left-color: #28a745;
+      color: #28a745;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    li {
+      background: #f8f9fa;
+      padding: 12px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-left: 5px solid #007bff;
+      border-radius: 6px;
+      animation: fadeIn 0.4s ease;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    li:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+    }
+    .completed {
+      border-left: 5px solid #28a745;
+      text-decoration: line-through;
+      background: #e8f5e9;
+    }
+    .task-info {
+      flex: 1;
+      margin-left: 10px;
+    }
+    .buttons button {
+      margin-left: 5px;
+      border: none;
+      padding: 6px 9px;
+      cursor: pointer;
+      border-radius: 4px;
+      transition: transform 0.2s ease;
+    }
+    .buttons button:hover {
+      transform: scale(1.1);
+    }
+    .edit-btn {
+      background: #ffc107;
+      color: white;
+    }
+    .delete-btn {
+      background: #dc3545;
+      color: white;
+    }
+    .complete-btn {
+      background: #28a745;
+      color: white;
+    }
+    small {
+      display: block;
+      color: #666;
+      font-size: 12px;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <h1>✨ My To-Do App</h1>
+
+  <div class="task-input">
+    <input type="text" id="taskInput" placeholder="Enter a new task">
+    <button onclick="addTask()">Add</button>
+  </div>
+
+  <div class="task-list">
+    <h2>Pending Tasks</h2>
+    <ul id="pendingList"></ul>
+  </div>
+
+  <div class="task-list">
+    <h2 id="completedTitle">Completed Tasks</h2>
+    <ul id="completedList"></ul>
+  </div>
+
+  <script>
+    function getTimeStamp() {
+      let now = new Date();
+      return now.toLocaleString();
+    }
+
+    function addTask() {
+      let taskInput = document.getElementById('taskInput');
+      let taskText = taskInput.value.trim();
+      if (taskText === "") {
+        alert("Please enter a task.");
+        return;
+      }
+      createTaskElement(taskText, "pending", getTimeStamp());
+      taskInput.value = "";
+    }
+
+    function createTaskElement(text, status, timeAdded, timeCompleted = null) {
+      let li = document.createElement('li');
+      if (status === "completed") li.classList.add("completed");
+
+      let infoDiv = document.createElement('div');
+      infoDiv.classList.add("task-info");
+      infoDiv.innerHTML = `<strong>${text}</strong>
+                           <small>Added: ${timeAdded}${timeCompleted ? "<br>Completed: " + timeCompleted : ""}</small>`;
+
+      let btnDiv = document.createElement('div');
+      btnDiv.classList.add("buttons");
+
+      if (status === "pending") {
+        let completeBtn = document.createElement('button');
+        completeBtn.innerText = "✓";
+        completeBtn.classList.add("complete-btn");
+        completeBtn.onclick = () => markComplete(li, text, timeAdded);
+        btnDiv.appendChild(completeBtn);
+      }
+
+      let editBtn = document.createElement('button');
+      editBtn.innerText = "✎";
+      editBtn.classList.add("edit-btn");
+      editBtn.onclick = () => editTask(li, status, timeAdded, timeCompleted);
+      btnDiv.appendChild(editBtn);
+
+      let deleteBtn = document.createElement('button');
+      deleteBtn.innerText = "🗑";
+      deleteBtn.classList.add("delete-btn");
+      deleteBtn.onclick = () => li.remove();
+      btnDiv.appendChild(deleteBtn);
+
+      li.appendChild(infoDiv);
+      li.appendChild(btnDiv);
+
+      if (status === "pending") {
+        document.getElementById('pendingList').appendChild(li);
+      } else {
+        document.getElementById('completedList').appendChild(li);
+      }
+    }
+
+    function markComplete(taskElement, text, timeAdded) {
+      taskElement.remove();
+      createTaskElement(text, "completed", timeAdded, getTimeStamp());
+    }
+
+    function editTask(li, status, timeAdded, timeCompleted) {
+      let currentText = li.querySelector('strong').innerText;
+      let newText = prompt("Edit your task:", currentText);
+      if (newText && newText.trim() !== "") {
+        li.remove();
+        createTaskElement(newText.trim(), status, timeAdded, timeCompleted);
+      }
+    }
+  </script>
+</body>
+</html>

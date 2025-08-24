@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simple Login System</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(120deg, #2980b9, #8e44ad);
+        color: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+    .container {
+        background: rgba(0,0,0,0.4);
+        padding: 20px;
+        border-radius: 10px;
+        width: 300px;
+        text-align: center;
+    }
+    input {
+        width: 90%;
+        padding: 10px;
+        margin: 10px 0;
+        border: none;
+        border-radius: 5px;
+    }
+    button {
+        width: 95%;
+        padding: 10px;
+        background: #27ae60;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+    button:hover {
+        background: #2ecc71;
+    }
+    .hidden {
+        display: none;
+    }
+</style>
+</head>
+<body>
+
+<div class="container" id="register-box">
+    <h2>Register</h2>
+    <input type="text" id="reg-username" placeholder="Enter Username" required>
+    <input type="password" id="reg-password" placeholder="Enter Password" required>
+    <button onclick="register()">Register</button>
+    <p>Already have an account? <a href="#" onclick="showLogin()">Login</a></p>
+</div>
+
+<div class="container hidden" id="login-box">
+    <h2>Login</h2>
+    <input type="text" id="login-username" placeholder="Enter Username" required>
+    <input type="password" id="login-password" placeholder="Enter Password" required>
+    <button onclick="login()">Login</button>
+    <p>Don't have an account? <a href="#" onclick="showRegister()">Register</a></p>
+</div>
+
+<div class="container hidden" id="secure-page">
+    <h2>Welcome, <span id="user-name"></span>!</h2>
+    <p>This is a secure page only visible after login.</p>
+    <button onclick="logout()">Logout</button>
+</div>
+
+<script>
+    function showLogin() {
+        document.getElementById("register-box").classList.add("hidden");
+        document.getElementById("login-box").classList.remove("hidden");
+    }
+
+    function showRegister() {
+        document.getElementById("login-box").classList.add("hidden");
+        document.getElementById("register-box").classList.remove("hidden");
+    }
+
+    function register() {
+        let username = document.getElementById("reg-username").value;
+        let password = document.getElementById("reg-password").value;
+
+        if (username && password) {
+            localStorage.setItem("username", username);
+            localStorage.setItem("password", password);
+            alert("Registration successful!");
+            showLogin();
+        } else {
+            alert("Please fill in all fields!");
+        }
+    }
+
+    function login() {
+        let username = document.getElementById("login-username").value;
+        let password = document.getElementById("login-password").value;
+
+        let storedUsername = localStorage.getItem("username");
+        let storedPassword = localStorage.getItem("password");
+
+        if (username === storedUsername && password === storedPassword) {
+            document.getElementById("login-box").classList.add("hidden");
+            document.getElementById("secure-page").classList.remove("hidden");
+            document.getElementById("user-name").innerText = username;
+        } else {
+            alert("Invalid username or password!");
+        }
+    }
+
+    function logout() {
+        document.getElementById("secure-page").classList.add("hidden");
+        showLogin();
+    }
+</script>
+
+</body>
+</html>

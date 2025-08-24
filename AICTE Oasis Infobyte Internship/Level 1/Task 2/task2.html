@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sujeet Chaurasiya - Portfolio</title>
+  <style>
+    :root {
+      --primary: #cb118d;
+      --secondary: #2575fc;
+      --background: #ca58f8ac;
+      --text-dark: #1f2937;
+      --text-light: #6b7280;
+      --white: #ffffff;
+      --shadow: 0 4px 15px rgba(0,0,0,0.08);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--background);
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    /* NAVIGATION */
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      padding: 1rem;
+      background: var(--white);
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-weight: 500;
+      position: relative;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(to right, var(--primary), var(--secondary));
+      transition: width 0.3s ease;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    /* HEADER */
+    header {
+      text-align: center;
+      padding: 3rem 1rem;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    header img {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      border: 5px solid var(--white);
+      margin-bottom: 1rem;
+      transition: transform 0.3s ease;
+    }
+
+    header img:hover {
+      transform: scale(1.05);
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    header p {
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+
+    /* SECTION LAYOUT */
+    section {
+      padding: 3rem 1rem;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    h2 {
+      margin-bottom: 2rem;
+      text-align: center;
+      font-size: 2rem;
+      background: linear-gradient(to right, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      position: relative;
+    }
+
+    h2::after {
+      content: "";
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(to right, var(--primary), var(--secondary));
+      display: block;
+      margin: 0.5rem auto 0;
+      border-radius: 2px;
+    }
+
+    /* CONTACT INFO */
+    .contact-info {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .contact-info div {
+      background: var(--white);
+      padding: 1rem 1.5rem;
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+      transition: all 0.3s ease;
+      font-size: 1rem;
+    }
+
+    .contact-info div:hover {
+      transform: translateY(-5px);
+      background: linear-gradient(to right, var(--primary), var(--secondary));
+      color: var(--white);
+    }
+
+    /* SKILLS */
+    .skills {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1rem;
+    }
+
+    .skill {
+      background: var(--white);
+      padding: 1rem;
+      text-align: center;
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+      font-weight: bold;
+      transition: transform 0.3s ease, background 0.3s ease;
+    }
+
+    .skill:nth-child(1) { background: #ff6b6b; color: white; }
+    .skill:nth-child(2) { background: #4ecdc4; color: white; }
+    .skill:nth-child(3) { background: #feca57; color: white; }
+    .skill:nth-child(4) { background: #48dbfb; color: white; }
+    .skill:nth-child(5) { background: #5f27cd; color: white; }
+    .skill:nth-child(6) { background: #10ac84; color: white; }
+
+    .skill:hover {
+      transform: translateY(-5px) scale(1.05);
+      filter: brightness(1.1);
+    }
+
+    /* PORTFOLIO */
+    .portfolio {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .project {
+      background: var(--white);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s ease;
+    }
+
+    .project:hover {
+      transform: translateY(-5px);
+    }
+
+    .project img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .project h3 {
+      padding: 1rem;
+      background: linear-gradient(to right, var(--primary), var(--secondary));
+      color: white;
+    }
+
+    .project p {
+      padding: 0 1rem 1.5rem;
+      color: var(--text-light);
+    }
+
+    /* RESUME */
+    .resume {
+      text-align: center;
+      margin-top: 2rem;
+    }
+
+    .resume a {
+      background: linear-gradient(to right, var(--primary), var(--secondary));
+      color: var(--white);
+      padding: 0.9rem 1.8rem;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      box-shadow: var(--shadow);
+      transition: background 0.3s ease;
+    }
+
+    .resume a:hover {
+      filter: brightness(1.1);
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      background: linear-gradient(to right, var(--primary), var(--secondary));
+      color: var(--white);
+      margin-top: 3rem;
+    }
+
+    .footer-links {
+      margin-bottom: 1rem;
+    }
+
+    .footer-links a {
+      color: var(--white);
+      text-decoration: none;
+      margin: 0 10px;
+      font-weight: 500;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#contact">Contact</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#resume">Resume</a>
+  </nav>
+
+  <!-- HEADER -->
+  <header id="home">
+    <img src="img.jpg" alt="Profile Photo">
+    <h1>Sujeet Chaurasiya</h1>
+    <p>Web Developer | Designer | Python Developer</p>
+  </header>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <h2>Contact Information</h2>
+    <div class="contact-info">
+      <div>📧 sujeetchaurasiya019@gmail.com</div>
+      <div>📞 8171998486</div>
+      <div>📍 Rishikesh, Uttarakhand</div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="skills">
+      <div class="skill">HTML</div>
+      <div class="skill">CSS</div>
+      <div class="skill">JavaScript</div>
+      <div class="skill">Python</div>
+      <div class="skill">React</div>
+      <div class="skill">UI/UX Design</div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="portfolio">
+      <div class="project">
+        <img src="u.jpg" alt="Project 1">
+        <h3>UPI Fraud Detection System</h3>
+        <p>Developed a real-time web application to detect suspicious or fraudulent UPI transactions, designed a responsive frontend using HTML, CSS, and JavaScript for intuitive data entry and result display.</p>
+      </div>
+      <div class="project">
+        <img src="c.jpg" alt="Project 2">
+        <h3>Advanced CPU Scheduling Simulator</h3>
+        <p>Developed an interactive web-based simulator to visualize and compare various CPU scheduling algorithms, implemented core algorithms including FCFS, SJF, LJF, Round Robin, Priority, SRTF, LRTF, HRRN.</p>
+      </div>
+      <div class="project">
+        <img src="e.jpg" alt="Project 3">
+        <h3>Emotion-Based Music Recommendation System</h3>
+        <p>Built a real-time emotion detection system using webcam input with MediaPipe facial landmarks, trained a deep learning model using Keras to classify emotions from facial features.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESUME -->
+  <section class="resume" id="resume">
+    <a href="resume.pdf" download>📄 Download Resume</a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-links">
+      <a href="#home">Home</a> |
+      <a href="#contact">Contact</a> |
+      <a href="#skills">Skills</a> |
+      <a href="#projects">Projects</a> |
+      <a href="#resume">Resume</a>
+    </div>
+    <p>&copy; 2025 Sujeet Chaurasiya. All Rights Reserved.</p>
+  </footer>
+
+</body>
+</html>
